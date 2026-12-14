@@ -66,3 +66,19 @@ def test_invoice_total_includes_first_line():
         "gst": 0,
         "total": 0,
     }
+
+
+def test_route_commands_print_found_and_unreachable_routes(capsys):
+    assert vps.main([
+        "route", "Tiruchirappalli", "Madurai"
+    ]) == 0
+    assert capsys.readouterr().out == (
+        "Tiruchirappalli -> Dindigul -> Madurai (165 km)\n"
+    )
+
+    assert vps.main([
+        "route", "Tiruchirappalli", "Rameswaram"
+    ]) == 0
+    assert capsys.readouterr().out == (
+        "No route from Tiruchirappalli to Rameswaram\n"
+    )

@@ -148,15 +148,3 @@ def shortest_route(graph, start, end):
     route.reverse()
 
     return distances[end], route
-
-from algorithms import build_graph, shortest_route
-
-roads = [
-    ("Tiruchirappalli", "Dindigul", 100),
-    ("Dindigul", "Madurai", 65),
-    ("Tiruchirappalli", "Thanjavur", 58)
-]
-
-graph = build_graph(roads)
-
-print(shortest_route(graph, "Tiruchirappalli", "Madurai"))
