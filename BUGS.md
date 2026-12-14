@@ -1,0 +1,10 @@
+# Billing bugs found and fixed
+
+| # | Function | What goes wrong | Cause in the code | Fix | How I found it |
+|---:|---|---|---|---|---|
+| 1 | `round_up_kg` | Fractional weights were rounded down. | `int()` truncates the fractional part. | Use `math.ceil()` and retain the 1 kg minimum. | `test_round_up_kg_fraction_rounds_up` failed: 4.01 returned 4, not 5; it passed after the change. |
+| 2 | `chargeable_weight` | A lower volumetric weight could replace the higher actual weight. | The function selected `min(actual_kg, volumetric)`. | Select the maximum, then round it up. | `test_chargeable_weight_uses_higher_weight` failed: the 4.8 kg volumetric case returned 2, not 5; it passed after the change. |
+| 3 | `parse_amount` | Comma-formatted invoice amounts raised `ValueError`. | The comma remained in the string passed to `int()`. | Remove thousands separators before conversion. | `test_parse_amount_accepts_thousands_separator` raised on `"Rs 1,250"`; it passed after the change. |
+| 4 | `discount_percent` | No discount was applied exactly at a slab boundary. | The comparison used `>` instead of `>=`. | Include the threshold with `>=`. | `test_discount_percent_includes_slab_thresholds` failed at Rs 5,000; all four boundary checks passed after the change. |
+| 5 | `add_line` | Calls without a `lines` argument reused earlier invoice lines. | The default argument was a shared mutable list. | Default to `None` and create a fresh list inside the function. | `test_add_line_without_lines_uses_fresh_list` showed the first call's line in the second result; it passed after the change. |
+| 6 | `invoice_total` | The first invoice line was omitted from the subtotal. | The loop started at index 1. | Sum every line from the start of the list. | `test_invoice_total_includes_first_line` got a subtotal of 2,500 instead of 5,500; multi-line, one-line, and empty totals passed after the change. |
