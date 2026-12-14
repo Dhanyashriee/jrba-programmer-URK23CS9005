@@ -35,3 +35,10 @@ def test_discount_percent_includes_slab_thresholds():
     assert billing.discount_percent(5000) == 5
     assert billing.discount_percent(19999) == 5
     assert billing.discount_percent(20000) == 10
+
+
+def test_add_line_without_lines_uses_fresh_list():
+    billing.add_line("Parcel VPS1001", 100)
+    assert billing.add_line("Parcel VPS1002", 90) == [
+        {"description": "Parcel VPS1002", "amount": 90}
+    ]
