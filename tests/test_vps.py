@@ -18,3 +18,8 @@ def test_summary_command(capsys):
 
 def test_round_up_kg_fraction_rounds_up():
     assert billing.round_up_kg(4.01) == 5
+
+
+def test_chargeable_weight_uses_higher_weight():
+    assert billing.chargeable_weight(2, 40, 30, 20) == 5
+    assert billing.chargeable_weight(7.2, 10, 10, 10) == 8
