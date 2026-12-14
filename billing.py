@@ -1,12 +1,12 @@
 # billing.py - Vaigai Parcel Service monthly billing (written by the previous programmer)
+# AI-assisted (Copilot), validated with focused billing regression tests.
 import math
 GST_PERCENT = 18               # GST is 18% of the amount after discount, rounded down
 VOLUMETRIC_DIVISOR = 5000      # volumetric weight (kg) = length x width x height (cm) / 5000
 DISCOUNT_SLABS = [(20000, 10), (5000, 5)]   # (monthly amount from, discount %)
 def round_up_kg(weight_kg):
     """Round a weight UP to the next whole kg. The minimum is 1 kg."""
-    kg = int(weight_kg)
-    return max(kg, 1)
+    return max(math.ceil(weight_kg), 1)
 def chargeable_weight(actual_kg, length_cm, width_cm, height_cm):
     """Return the HIGHER of the actual weight and the volumetric weight, rounded up."""
     volumetric = length_cm * width_cm * height_cm / VOLUMETRIC_DIVISOR

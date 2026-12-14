@@ -14,3 +14,7 @@ def test_summary_command(capsys):
     assert vps.main(["summary", "data/bookings.csv"]) == 0
     assert "Valid bookings: 11" in capsys.readouterr().out
 # ---- my own tests below ----
+
+
+def test_round_up_kg_fraction_rounds_up():
+    assert billing.round_up_kg(4.01) == 5
